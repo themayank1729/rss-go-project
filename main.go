@@ -12,6 +12,7 @@ import (
 )
 
 
+
 func main(){
 	fmt.Println("my name is mayank awasthi")
 
@@ -35,9 +36,11 @@ router.Use(cors.Handler(cors.Options{
 
 v1Router := chi.NewRouter()
 
-v1Router.HandleFunc("/ready",handlerReadiness)
+v1Router.Get("/healthz",handlerReadiness)
+v1Router.Get("/err",handlerErr)
 
 router.Mount("/v1",v1Router)
+
 
 srv:= &http.Server{
 	Handler: router,
