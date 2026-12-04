@@ -36,3 +36,8 @@ if err != nil{
 
     respondWithJSON(w,200,user)
  }
+
+ func (apiCfg *apiConfig ) handlerGetUser(w http.ResponseWriter,r* http.Request){
+    
+
+ }
